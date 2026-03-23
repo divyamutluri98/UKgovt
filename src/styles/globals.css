@@ -1,42 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=GDS+Transport&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --govuk-blue: #1d70b8;
+  --govuk-black: #0b0c0c;
+  --govuk-white: #ffffff;
+  --govuk-grey-1: #f3f2f1;
+  --govuk-grey-2: #b1b4b6;
+  --govuk-grey-3: #505a5f;
+  --govuk-green: #00703c;
+  --govuk-red: #d4351c;
+  --govuk-yellow: #fd0;
+  --govuk-link-blue: #1d70b8;
+  --govuk-focus: #fd0;
+  --govuk-text: #0b0c0c;
+  --govuk-secondary-text: #505a5f;
+  --govuk-border: #b1b4b6;
+  --govuk-input-border: #0b0c0c;
+  --govuk-success-bg: #00703c;
+  --govuk-ihs-green: #00703c;
+  --govuk-pay-blue: #1d70b8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { font-family: "GDS Transport", Arial, sans-serif; font-size: 16px; }
+body { background: #fff; color: var(--govuk-black); line-height: 1.5; }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+/* ── BETA BANNER ── */
+.govuk-phase-banner { border-top: 10px solid var(--govuk-blue); padding: 8px 0; background: #fff; }
+.govuk-phase-banner__content { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--govuk-black); }
+.govuk-tag--beta { background: var(--govuk-blue); color: #fff; font-size: 14px; font-weight: 700; padding: 2px 8px; text-transform: uppercase; letter-spacing: 1px; }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* ── COOKIE BANNER ── */
+.cookie-banner { background: #f3f2f1; border-bottom: 1px solid #b1b4b6; padding: 16px 0; }
+.cookie-banner__inner { max-width: 960px; margin: 0 auto; padding: 0 15px; }
+.cookie-banner p { font-size: 14px; margin-bottom: 12px; }
+.cookie-banner__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-cookie-accept { background: var(--govuk-green); color: #fff; border: none; padding: 8px 16px; font-size: 16px; cursor: pointer; font-family: inherit; font-weight: 700; }
+.btn-cookie-reject { background: #f3f2f1; color: #0b0c0c; border: 2px solid #0b0c0c; padding: 6px 14px; font-size: 16px; cursor: pointer; font-family: inherit; font-weight: 700; }
+.btn-cookie-view { background: none; border: none; color: var(--govuk-blue); text-decoration: underline; font-size: 14px; cursor: pointer; font-family: inherit; padding: 0; }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+/* ── HEADER ── */
+.govuk-header { background: var(--govuk-black); padding: 12px 0; }
+.govuk-header__inner { max-width: 960px; margin: 0 auto; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; }
+.govuk-header__logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.govuk-header__logo svg { width: 36px; height: 26px; fill: #fff; }
+.govuk-header__logotype-text { font-size: 30px; font-weight: 700; color: #fff; letter-spacing: -1px; }
+.govuk-header__service-name { color: #fff; font-size: 18px; font-weight: 700; }
+.govuk-header__user { color: #fff; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.govuk-header__user-arrow { font-size: 10px; }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* ── STEP NAV ── */
+.govuk-step-nav { border-top: 4px solid var(--govuk-blue); background: #fff; }
+.govuk-step-nav__steps { max-width: 960px; margin: 0 auto; padding: 0 15px; display: flex; gap: 0; list-style: none; border-bottom: 1px solid #b1b4b6; }
+.govuk-step-nav__step { flex: 1; padding: 12px 8px 10px; font-size: 14px; color: var(--govuk-secondary-text); border-bottom: 4px solid transparent; cursor: pointer; transition: all .15s; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+.govuk-step-nav__step.active { color: var(--govuk-black); border-bottom: 4px solid var(--govuk-black); font-weight: 700; }
+.govuk-step-nav__step.completed { color: var(--govuk-blue); }
+.govuk-step-nav__step.completed::after { content: ' ✓'; font-weight: 700; }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* ── MAIN CONTAINER ── */
+.govuk-main { max-width: 960px; margin: 0 auto; padding: 30px 15px 60px; }
+.govuk-width-container { max-width: 960px; margin: 0 auto; padding: 0 15px; }
+
+/* ── TYPOGRAPHY ── */
+.govuk-heading-xl { font-size: 48px; font-weight: 700; color: var(--govuk-black); margin-bottom: 20px; line-height: 1.1; }
+.govuk-heading-l { font-size: 36px; font-weight: 700; color: var(--govuk-black); margin-bottom: 20px; line-height: 1.1; }
+.govuk-heading-m { font-size: 24px; font-weight: 700; color: var(--govuk-black); margin-bottom: 15px; line-height: 1.25; }
+.govuk-heading-s { font-size: 19px; font-weight: 700; color: var(--govuk-black); margin-bottom: 12px; }
+.govuk-body { font-size: 19px; color: var(--govuk-black); margin-bottom: 20px; line-height: 1.5; }
+.govuk-body-s { font-size: 16px; color: var(--govuk-black); margin-bottom: 15px; line-height: 1.5; }
+.govuk-caption-l { font-size: 27px; color: var(--govuk-secondary-text); margin-bottom: 5px; }
+.govuk-hint { font-size: 19px; color: var(--govuk-secondary-text); margin-bottom: 10px; }
+
+/* ── LINKS ── */
+.govuk-link { color: var(--govuk-blue); }
+.govuk-link:hover { color: #003078; }
+
+/* ── BUTTONS ── */
+.govuk-button { display: inline-block; padding: 10px 20px; background: var(--govuk-green); color: #fff; font-size: 19px; font-weight: 700; border: 2px solid transparent; border-bottom: 4px solid #002d18; cursor: pointer; font-family: inherit; text-decoration: none; transition: background .1s; }
+.govuk-button:hover { background: #005a30; }
+.govuk-button:active { border-bottom: 2px solid #002d18; margin-top: 2px; }
+.govuk-button--secondary { background: var(--govuk-grey-1); color: var(--govuk-black); border-bottom: 4px solid #929191; }
+.govuk-button--secondary:hover { background: #dbdad9; }
+.govuk-button--warning { background: var(--govuk-red); border-bottom: 4px solid #55150b; }
+.govuk-button--warning:hover { background: #aa2a16; }
+.govuk-button--blue { background: var(--govuk-blue); border-bottom: 4px solid #003d7a; }
+.govuk-button--blue:hover { background: #003d7a; }
+.govuk-button--large { padding: 14px 24px; font-size: 22px; }
+
+/* ── FORM ELEMENTS ── */
+.govuk-form-group { margin-bottom: 30px; }
+.govuk-label { display: block; font-size: 19px; font-weight: 700; color: var(--govuk-black); margin-bottom: 6px; }
+.govuk-input { width: 100%; max-width: 500px; padding: 10px; border: 2px solid var(--govuk-input-border); font-size: 19px; font-family: inherit; color: var(--govuk-black); }
+.govuk-input:focus { outline: 4px solid var(--govuk-focus); outline-offset: 0; box-shadow: inset 0 0 0 2px var(--govuk-black); }
+.govuk-input--password { max-width: 300px; }
+.govuk-select { padding: 8px; border: 2px solid var(--govuk-input-border); font-size: 19px; font-family: inherit; min-width: 200px; }
+.govuk-radios__item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.govuk-radios__input { width: 38px; height: 38px; cursor: pointer; }
+.govuk-radios__label { font-size: 19px; cursor: pointer; }
+.govuk-checkboxes__item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.govuk-checkboxes__input { width: 38px; height: 38px; cursor: pointer; }
+.govuk-checkboxes__label { font-size: 19px; cursor: pointer; }
+
+/* ── PANELS / ALERTS ── */
+.govuk-panel { padding: 30px 35px; margin-bottom: 30px; text-align: center; }
+.govuk-panel--success-green { background: var(--govuk-green); color: #fff; }
+.govuk-panel--success-blue { background: var(--govuk-blue); color: #fff; }
+.govuk-panel__title { font-size: 36px; font-weight: 700; margin-bottom: 15px; }
+.govuk-panel__body { font-size: 27px; font-weight: 700; }
+.govuk-warning-text { display: flex; align-items: flex-start; gap: 10px; background: #fef7d4; border-left: 6px solid var(--govuk-yellow); padding: 16px; margin-bottom: 20px; }
+.govuk-warning-text__icon { font-size: 28px; font-weight: 900; color: var(--govuk-black); flex-shrink: 0; margin-top: -2px; }
+.govuk-warning-text__text { font-size: 17px; font-weight: 700; }
+.govuk-inset-text { border-left: 10px solid var(--govuk-grey-2); padding: 15px 20px; margin-bottom: 20px; }
+.govuk-inset-text p { font-size: 17px; margin: 0; }
+.govuk-notification-banner { border: 5px solid var(--govuk-blue); padding: 20px; margin-bottom: 30px; }
+.govuk-notification-banner--success { border-color: var(--govuk-green); }
+.govuk-notification-banner__title { font-size: 19px; text-transform: uppercase; font-weight: 700; color: var(--govuk-blue); margin-bottom: 5px; }
+
+/* ── SUMMARY LIST ── */
+.govuk-summary-list { border-top: 1px solid var(--govuk-border); margin-bottom: 30px; }
+.govuk-summary-list__row { display: grid; grid-template-columns: 1fr 2fr 1fr; border-bottom: 1px solid var(--govuk-border); padding: 12px 0; gap: 20px; align-items: start; }
+.govuk-summary-list__key { font-size: 17px; font-weight: 700; color: var(--govuk-black); }
+.govuk-summary-list__value { font-size: 17px; color: var(--govuk-black); }
+.govuk-summary-list__actions { text-align: right; font-size: 17px; }
+
+/* ── TABLE ── */
+.govuk-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.govuk-table__head th { font-size: 17px; font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--govuk-black); text-align: left; }
+.govuk-table__body td { font-size: 17px; padding: 10px 12px; border-bottom: 1px solid var(--govuk-border); }
+.govuk-table__body tr:last-child td { font-weight: 700; border-top: 2px solid var(--govuk-black); border-bottom: 2px solid var(--govuk-black); }
+
+/* ── TASK LIST ── */
+.govuk-task-list { list-style: none; }
+.govuk-task-list__item { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--govuk-border); gap: 20px; }
+.govuk-task-list__name { font-size: 19px; font-weight: 700; }
+.govuk-task-list__name a { color: var(--govuk-blue); text-decoration: underline; }
+.govuk-task-list__status { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.govuk-tag { display: inline-block; padding: 4px 10px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.govuk-tag--grey { background: #b1b4b6; color: #0b0c0c; }
+.govuk-tag--green { background: var(--govuk-green); color: #fff; }
+.govuk-tag--blue { background: var(--govuk-blue); color: #fff; }
+.govuk-tag--yellow { background: var(--govuk-yellow); color: #0b0c0c; }
+.govuk-tag--red { background: var(--govuk-red); color: #fff; }
+
+/* ── BREADCRUMBS ── */
+.govuk-breadcrumbs { padding: 12px 0; font-size: 14px; }
+.govuk-breadcrumbs__list { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; }
+.govuk-breadcrumbs__list-item::after { content: ' >'; color: var(--govuk-secondary-text); }
+.govuk-breadcrumbs__list-item:last-child::after { content: ''; }
+.govuk-breadcrumbs__link { color: var(--govuk-blue); }
+
+/* ── ACCORDION / DETAILS ── */
+.govuk-details { margin-bottom: 20px; }
+.govuk-details__summary { font-size: 17px; color: var(--govuk-blue); cursor: pointer; padding: 4px 0; }
+.govuk-details__text { padding: 12px 0 12px 20px; border-left: 5px solid var(--govuk-grey-2); font-size: 17px; margin-top: 8px; }
+
+/* ── SECTION BREAK ── */
+.govuk-section-break { border: none; border-top: 1px solid var(--govuk-border); margin: 30px 0; }
+.govuk-section-break--visible { border-top-color: var(--govuk-border); }
+
+/* ── FOOTER ── */
+.govuk-footer { background: #f3f2f1; border-top: 1px solid #b1b4b6; padding: 30px 0; margin-top: 40px; }
+.govuk-footer__inner { max-width: 960px; margin: 0 auto; padding: 0 15px; }
+.govuk-footer__logo { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+.govuk-footer__licence { font-size: 14px; color: var(--govuk-secondary-text); }
+.govuk-footer__licence a { color: var(--govuk-blue); }
+.govuk-footer__meta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px; }
+.govuk-footer__meta a { color: var(--govuk-secondary-text); font-size: 14px; text-decoration: none; }
+.govuk-footer__meta a:hover { color: var(--govuk-black); text-decoration: underline; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar-container { background: #e9e9e9; border-radius: 3px; height: 8px; margin-bottom: 30px; }
+.progress-bar-fill { height: 100%; background: var(--govuk-blue); border-radius: 3px; transition: width .4s ease; }
+
+/* ── UPLOAD AREA ── */
+.upload-area { border: 3px dashed var(--govuk-grey-2); padding: 30px; text-align: center; margin-bottom: 20px; cursor: pointer; transition: border-color .2s; }
+.upload-area:hover { border-color: var(--govuk-blue); }
+.upload-area__icon { font-size: 48px; margin-bottom: 10px; }
+.upload-area__label { font-size: 17px; color: var(--govuk-secondary-text); }
+.upload-area__or { margin: 10px 0; font-size: 15px; color: var(--govuk-secondary-text); }
+
+/* ── CARD ── */
+.govuk-card { border: 1px solid var(--govuk-border); padding: 20px; margin-bottom: 20px; }
+.govuk-card--blue-border { border-left: 6px solid var(--govuk-blue); }
+.govuk-card--green-border { border-left: 6px solid var(--govuk-green); }
+
+/* ── CONFIRM CHECKBOX ── */
+.declare-box { background: #f3f2f1; border: 2px solid var(--govuk-border); padding: 20px; margin-bottom: 20px; }
+
+/* ── PAYMENT CARD FORM ── */
+.payment-card-form { background: #f3f2f1; border: 1px solid var(--govuk-border); padding: 25px; margin-bottom: 25px; }
+.card-icons { display: flex; gap: 10px; margin-bottom: 15px; }
+.card-icon { background: #fff; border: 1px solid var(--govuk-border); padding: 4px 8px; border-radius: 4px; font-size: 13px; font-weight: 700; }
+.visa-card { color: #1a1f71; }
+.mc-card { color: #eb001b; }
+.amex-card { color: #2557d6; }
+
+/* ── MISC ── */
+.govuk-grid-row { display: flex; gap: 20px; flex-wrap: wrap; }
+.govuk-grid-column-two-thirds { flex: 2; min-width: 300px; }
+.govuk-grid-column-one-third { flex: 1; min-width: 200px; }
+.text-right { text-align: right; }
+.fw-bold { font-weight: 700; }
+.mt-20 { margin-top: 20px; }
+.mb-0 { margin-bottom: 0; }
+.govuk-!-font-weight-bold { font-weight: 700; }
+.govuk-error-message { color: var(--govuk-red); font-size: 17px; font-weight: 700; padding: 3px 0; margin-bottom: 6px; }
+.govuk-error-message::before { content: 'Error: '; }
+@media (max-width: 640px) {
+  .govuk-heading-xl { font-size: 32px; }
+  .govuk-heading-l { font-size: 26px; }
+  .govuk-step-nav__step { font-size: 12px; padding: 8px 4px; }
+  .govuk-summary-list__row { grid-template-columns: 1fr 1fr; }
+  .govuk-grid-row { flex-direction: column; }
 }
