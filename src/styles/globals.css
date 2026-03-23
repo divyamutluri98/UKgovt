@@ -204,7 +204,7 @@ body { background: #fff; color: var(--govuk-black); line-height: 1.5; }
 .fw-bold { font-weight: 700; }
 .mt-20 { margin-top: 20px; }
 .mb-0 { margin-bottom: 0; }
-.govuk-!-font-weight-bold { font-weight: 700; }
+.govuk-font-weight-bold { font-weight: 700; }
 .govuk-error-message { color: var(--govuk-red); font-size: 17px; font-weight: 700; padding: 3px 0; margin-bottom: 6px; }
 .govuk-error-message::before { content: 'Error: '; }
 @media (max-width: 640px) {
